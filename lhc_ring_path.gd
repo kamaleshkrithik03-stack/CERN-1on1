@@ -1,0 +1,26 @@
+@tool
+extends Path3D
+const LENGTH := 26659
+@export var rebuild_ring := false : set = _set_rebuild_ring 
+func _set_rebuild_ring(value: bool) -> void:
+	if not value:
+		return
+	rebuild_ring = false
+	build_closed_loop()
+func build_closed_loop() -> void:
+	var c := Curve3D.new()
+	c.bake_interval = 1
+	var segments := 64
+	for i in range(segments):
+		var angle := (TAU * float(i)) / float(segments)
+		var pos := Vector3(cos(angle), 0, sin(angle))
+		var tangent := Vector3(-sin(angle), 0, cos(angle)) * (TAU / float(segments)) * 0.35
+		c.add_point(pos, -tangent, tangent)
+	c.closed = true
+	curve = c
+	var actual_len := curve.get_baked_length()
+	if actual_len > 0:
+		var scale_factor := LENGTH / actual_len
+		scale = Vector3(scale_factor, 1, scale_factor)
+	print("scaled ring length: ", curve.get_baked_length() * scale.x, "m")
+	

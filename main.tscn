@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bwke2frwq4uj8"]
+
+[ext_resource type="Script" uid="uid://bal5cmkec32ry" path="res://lhc_ring_path.gd" id="1_ig7tw"]
+
+[sub_resource type="Environment" id="Environment_jpyye"]
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_orua6"]
+
+[sub_resource type="Curve3D" id="Curve3D_7dm0k"]
+
+[node name="Main" type="Node3D" unique_id=1214881300]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1885929428]
+environment = SubResource("Environment_jpyye")
+camera_attributes = SubResource("CameraAttributesPhysical_orua6")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=268059085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.041782)
+
+[node name="LHCRingPath" type="Path3D" parent="." unique_id=376923610]
+curve = SubResource("Curve3D_7dm0k")
+script = ExtResource("1_ig7tw")
+rebuild_ring = true
