@@ -6,10 +6,13 @@ func _set_rebuild_ring(value: bool) -> void:
 	if not value:
 		return
 	rebuild_ring = false
-	build_closed_loop()
-func build_closed_loop() -> void:
+	build_lhc_ring()
+func build_lhc_ring() -> void:
 	var c := Curve3D.new()
-	c.bake_interval = 1
+	c.bake_interval = 0.5
+	var octants := 8
+	var arc_points := 6
+	
 	var segments := 64
 	for i in range(segments):
 		var angle := (TAU * float(i)) / float(segments)
