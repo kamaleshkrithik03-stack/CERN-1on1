@@ -14,6 +14,7 @@ var distance_m := 0.0
 var energy_gev := 450.0 #gigaelectronvolts if ur wondering
 
 func _ready() -> void:
+	_clear_visuals()
 	_populate_segments()
 
 func _physics_process(delta: float) -> void:
@@ -25,7 +26,13 @@ func _physics_process(delta: float) -> void:
 	if ring_path and ring_path.curve and particle_mesh:
 		var visual_dist := distance_m * VISUAL_SCALE
 		var xform := ring_path.curve.sample_baked_with_rotation(visual_dist, true, true)
-		particle_mesh.global_transform = ring_path.global_transform * xform
+		particle_mesh.global_position = ring_path.to_global(xform.origin)
+
+func _clear_visuals() -> void:
+	if not visuals_parent:
+		return
+	for child in visuals_parent.get_children():
+		child.queue_free()
 
 func _populate_segments() -> void:
 	if not ring_path or not ring_path.curve or not visuals_parent or not segment_scene:
@@ -34,9 +41,14 @@ func _populate_segments() -> void:
 	for i in range(count):
 		var seg := segment_scene.instantiate() as Node3D
 		visuals_parent.add_child(seg)
+		seg.scale = Vector3.ONE
 		var visual_dist := float(i) * SEGMENT_SPACING * VISUAL_SCALE
 		var xform := ring_path.curve.sample_baked_with_rotation(visual_dist, true, true)
-		seg.global_transform = ring_path.global_transform * xform
+		seg.global_position = ring_path.to_global(xform.origin)
+		# Orient along the ring tangent without scaling the segment up
+		var tangent := (ring_path.to_global(xform.origin + xform.basis.z) - seg.global_position).normalized()
+		if tangent.length() > 0.001:
+			seg.look_at(seg.global_position + tangent, Vector3.UP)
 
 func _calc_beta(e_gev: float) -> float:
 	var m_gev := 0.938272
