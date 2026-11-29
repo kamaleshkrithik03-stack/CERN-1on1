@@ -7,9 +7,8 @@ albedo_color = Color(0.08627451, 0.3529412, 0.61960787, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_lwfbc"]
 material = SubResource("StandardMaterial3D_r0xjw")
-top_radius = 1.2
-bottom_radius = 1.2
-height = 14.0
+top_radius = 0.15
+bottom_radius = 0.15
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lwfbc"]
 albedo_color = Color(0.22745098, 0.23921569, 0.25882354, 1)
@@ -17,7 +16,7 @@ roughness = 0.85
 
 [sub_resource type="BoxMesh" id="BoxMesh_jpyye"]
 material = SubResource("StandardMaterial3D_lwfbc")
-size = Vector3(6, 0.3, 60)
+size = Vector3(0.8, 0.05, 4)
 
 [node name="Ringsegment" type="Node3D" unique_id=678130442]
 

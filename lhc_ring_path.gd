@@ -1,6 +1,6 @@
 @tool
 extends Path3D
-const LENGTH := 26659 #ik i promised 1-on-1
+const LENGTH := 2665.9 #ik i promised 1-on-1 but my GPU is cooked
 @export var rebuild_ring := false : set = _set_rebuild_ring 
 func _set_rebuild_ring(value: bool) -> void:
 	if not value:
