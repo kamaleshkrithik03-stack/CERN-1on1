@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://t5s8w3npy55f" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://bal5cmkec32ry" path="res://lhc_ring_path.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://d106l51oyu7sn" path="res://ring_segment.tscn" id="2_h2yge"]
 
 [sub_resource type="Environment" id="Environment_jpyye"]
 
@@ -27,16 +28,20 @@ material = SubResource("StandardMaterial3D_ig7tw")
 radius = 0.6
 height = 1.2
 
-[node name="Main" type="Node3D" unique_id=1214881300 node_paths=PackedStringArray("ring_path")]
+[node name="Main" type="Node3D" unique_id=1214881300 node_paths=PackedStringArray("ring_path", "visuals_parent", "particle_mesh")]
 script = ExtResource("1_ig7tw")
 ring_path = NodePath("LHCRingPath")
+visuals_parent = NodePath("Ringvisuals")
+segment_scene = ExtResource("2_h2yge")
+particle_mesh = NodePath("Particespawn ig")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1885929428]
 environment = SubResource("Environment_jpyye")
 camera_attributes = SubResource("CameraAttributesPhysical_orua6")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=268059085]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.041782)
+transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 4243, 8, 25)
+far = 45000.0
 
 [node name="LHCRingPath" type="Path3D" parent="." unique_id=376923610]
 transform = Transform3D(4244.6143, 0, 0, 0, 1, 0, 0, 0, 4244.6143, 0, 0, 0)
@@ -47,3 +52,5 @@ script = ExtResource("2_0xm2m")
 
 [node name="Particespawn ig" type="MeshInstance3D" parent="." unique_id=1653158694]
 mesh = SubResource("SphereMesh_jpyye")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=66354039]
