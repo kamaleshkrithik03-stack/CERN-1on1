@@ -17,4 +17,21 @@ func _physics_process(delta: float) -> void:
 	energy_gev = minf(energy_gev + 150 * sim_time_scale * delta, 6800)
 	var beta := _calc_beta(energy_gev)
 	var speed_mps = 299792458 * beta
-	distance_m = fposmod(distance_m + speed_mps * )
+	distance_m = fposmod(distance_m + speed_mps * sim_time_scale * delta, RING_LENGTH)
+	
+	if ring_path and ring_path.curve and particle_mesh:
+		var xform := ring_path.curve.sample_baked_with_rotation(distance_m, true, true)
+		particle_mesh.global_transform = ring_path.global_transform * xform
+func _populate_segments() -> void:
+	if not ring_path or not ring_path.curve or not visuals_parent or not segment_scene:
+		return
+	var count := int(RING_LENGTH / SEGMENT_SPACING)
+	for i in range(count):
+		var seg := segment_scene.instantiate() as Node3D
+		visuals_parent.add_child(seg)
+		var xform := ring_path.curve.sample_baked_with_rotation(i * SEGMENT_SPACING, true, true)
+		seg.global_transform = ring_path.global_transform * xform
+func _calc_beta(e_gev: float) -> float:
+	var m_gev := 0.938272
+	var gamma := maxf(e_gev / m_gev, 1)
+	return sqrt(maxf(1 - 1 / (gamma * gamma), 0))
