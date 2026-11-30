@@ -28,30 +28,53 @@ material = SubResource("StandardMaterial3D_ig7tw")
 radius = 0.25
 height = 0.5
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(0.06760568, 0.6297131, 0.97239345, 1)
+metallic = 0.85
+roughness = 0.25
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_jpyye"]
+material = SubResource("StandardMaterial3D_h2yge")
 top_radius = 0.12
 bottom_radius = 0.12
 height = 7.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_orua6"]
+material = SubResource("StandardMaterial3D_272bh")
 top_radius = 0.42
 bottom_radius = 0.42
-height = 2.4
+height = 3.1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_o88mx"]
 top_radius = 0.95
 bottom_radius = 0.95
 height = 2.6
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_color = Color(0.701847, 0.4426478, 0.11178177, 1)
+metallic = 0.45
+roughness = 0.55
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_34wtv"]
+material = SubResource("StandardMaterial3D_1bvp3")
 top_radius = 1.42
 bottom_radius = 1.42
 height = 3.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+albedo_color = Color(0.2, 0.23921569, 0.25490198, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_jpyye"]
+material = SubResource("StandardMaterial3D_lquwl")
 size = Vector3(0.14, 0.72, 5.2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
+albedo_color = Color(0.2484819, 0.2123917, 0.20235944, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_orua6"]
+material = SubResource("StandardMaterial3D_7mycd")
 size = Vector3(0.14, 1.55, 0.24)
 
 [node name="Main" type="Node3D" unique_id=1214881300 node_paths=PackedStringArray("ring_path", "visuals_parent", "particle_mesh", "camera")]
@@ -61,9 +84,6 @@ visuals_parent = NodePath("Ringvisuals")
 segment_scene = ExtResource("2_h2yge")
 particle_mesh = NodePath("Particespawn ig")
 camera = NodePath("Camera3D")
-sim_time_scale = null
-cam_move_speed = null
-slow_mo_scale = null
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1885929428]
 environment = SubResource("Environment_jpyye")

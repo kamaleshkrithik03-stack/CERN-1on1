@@ -18,7 +18,7 @@ var energy_gev := 450.0 #gigaelectronvolts if ur wondering
 var _collision_world_pos := Vector3.ZERO
 var _proton_a: MeshInstance3D = null
 var _proton_b: MeshInstance3D = null
-var _debris_parent := false #i keep typing false as False as yk python
+var _debris_parent : Node3D = null #i keep typing false as False as yk python
 var _beams_fired := false
 var _collided := false
 var _proton_progress := 0
@@ -165,10 +165,41 @@ func _spawn_quarks_and_gluons() -> void:
 			sph.height = 0.32
 			m.mesh = sph
 		var mat := StandardMaterial3D.new()
-		var col := colors[i % colors.size()]
+		var col : Color = colors[i % colors.size()]
 		mat.albedo_color = col
 		mat.emission_enabled = true
+		mat.emission = col
+		mat.emission_energy_multiplier = 2.5
+		m.material_override = mat
 		
+		_debris_parent.add_child(m)
+		m.global_position = _collision_world_pos
+		var theta := float(i) * 2.399632 #accurate values onlyy!
+		var phi := acos(1 - 2 * (float(i) + 0.5) / float(count))
+		var dir := Vector3(
+			sin(phi ) * cos(theta),
+			cos(phi),
+			sin(phi) * sin(theta)
+		).normalized()
+		m.set_meta("vel", dir * randf_range(1.2, 3.8))
+func _place_atlas_at_collision() -> void:
+	if not ring_path or not ring_path.curve:
+		return
+	var baked_len := ring_path.curve.get_baked_length()
+	var xform := ring_path.curve.sample_baked_with_rotation(COLLISION_FRAC * baked_len, true, true)
+	_collision_world_pos = ring_path.to_global(xform.origin)
+	
+	if atlas_detector_node:
+		atlas_detector_node.scale = Vector3.ONE * 4
+		atlas_detector_node.global_position = _collision_world_pos
+		var tangent := (ring_path.to_global(xform.origin + xform.basis.z) - _collision_world_pos).normalized()
+		if tangent.length() > 0.001:
+			atlas_detector_node.look_at(_collision_world_pos + tangent, Vector3.UP)
+func focus_atlas() -> void:
+	if camera:
+		camera.global_position = _collision_world_pos + Vector3(12, 8, 14)
+		camera.look_at(_collision_world_pos, Vector3.UP)
+
 func _move_camera_runtime(delta: float) -> void:
 	if not camera:
 		return
