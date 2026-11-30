@@ -1,6 +1,6 @@
 extends Node3D
 
-const RING_LENGTH := 26659.0 # im so used to python GDscripts is def different
+const RING_LENGTH := 2665.9 # im so used to python GDscripts is def different
 const VISUAL_SCALE := 0.01
 const SEGMENT_SPACING := 400.0 #idk corrding to scaling 60 seems ok
 const COLLISION_FRAC := 0.5
@@ -64,14 +64,13 @@ func _physics_process(delta: float) -> void:
 	_move_camera_runtime(delta)
 func fire_proton_collision() -> void:
 	if _beams_fired or _collided:
-		if _beams_fired or _collided:
-			return
-		_beams_fired = true
-		_proton_progress = 0
-		if _proton_a and _proton_b:
-			_proton_a.visible = true
-			_proton_b.visible = true
-		print("fired counter-rotating protons!(press r to reset)")
+		return
+	_beams_fired = true
+	_proton_progress = 0.0
+	if _proton_a and _proton_b:
+		_proton_a.visible = true
+		_proton_b.visible = true
+	print("fired counter-rotating protons! (press R to reset)")
 func reset_collision_sim() -> void:
 	_beams_fired = false
 	_collided = false

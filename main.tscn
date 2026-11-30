@@ -77,11 +77,12 @@ albedo_color = Color(0.2484819, 0.2123917, 0.20235944, 1)
 material = SubResource("StandardMaterial3D_7mycd")
 size = Vector3(0.14, 1.55, 0.24)
 
-[node name="Main" type="Node3D" unique_id=1214881300 node_paths=PackedStringArray("ring_path", "visuals_parent", "particle_mesh", "camera")]
+[node name="Main" type="Node3D" unique_id=1214881300 node_paths=PackedStringArray("ring_path", "visuals_parent", "atlas_detector_node", "particle_mesh", "camera")]
 script = ExtResource("1_ig7tw")
 ring_path = NodePath("LHCRingPath")
 visuals_parent = NodePath("Ringvisuals")
 segment_scene = ExtResource("2_h2yge")
+atlas_detector_node = NodePath("Atlasdetector")
 particle_mesh = NodePath("Particespawn ig")
 camera = NodePath("Camera3D")
 
@@ -92,7 +93,7 @@ camera_attributes = SubResource("CameraAttributesPhysical_orua6")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=268059085]
 transform = Transform3D(1, 0, 0, 0, -0.8564981, 0.5161504, 0, -0.5161504, -0.8564981, 0, 180, 160)
 current = true
-fov = 179.0
+fov = 80.0
 near = 0.5
 far = 10000.0
 
