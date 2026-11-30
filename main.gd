@@ -88,22 +88,19 @@ func _setup_collision_nodes() -> void:
 	_debris_parent = Node3D.new()
 	_debris_parent.name = "CollisionDebris"
 	add_child(_debris_parent)
-	var p_mesh := CylinderMesh.new()
-	p_mesh.top_radius = 0.12
-	p_mesh.bottom_radius = 0.12
-	p_mesh.height = 6 
+	var p_mesh := SphereMesh.new()
+	p_mesh.radius = 0.4
+	p_mesh.height = 0.8
 	var mat_a := StandardMaterial3D.new()
-	mat_a.albedo_color = Color(0.2, 0.9, 1.0, 0.9)
+	mat_a.albedo_color = Color(0.2, 0.85, 1.0)
 	mat_a.emission_enabled = true
-	mat_a.emission = Color(0.2, 0.9, 1)
-	mat_a.emission_energy_multiplier = 4
-	mat_a.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat_a.emission = Color(0.2, 0.85, 1)
+	mat_a.emission_energy_multiplier = 2
 	var mat_b := StandardMaterial3D.new()
-	mat_b.albedo_color = Color(1, 0.35, 0.85)
+	mat_b.albedo_color = Color(1, 0.35, 0.75)
 	mat_b.emission_enabled = true
 	mat_b.emission = Color(1, 0.35, 0.75)
-	mat_b.emission_energy_multiplier = 4
-	mat_b.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat_b.emission_energy_multiplier = 2
 	
 	_proton_a = MeshInstance3D.new()
 	_proton_a.mesh = p_mesh
