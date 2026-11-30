@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d106l51oyu7sn" path="res://ring_segment.tscn" id="2_h2yge"]
 
 [sub_resource type="Environment" id="Environment_jpyye"]
+ambient_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_orua6"]
 
@@ -40,6 +41,7 @@ bottom_radius = 0.12
 height = 7.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+albedo_color = Color(0.65843374, 0.9446611, 0.890165, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_orua6"]
 material = SubResource("StandardMaterial3D_272bh")
@@ -89,6 +91,8 @@ camera = NodePath("Camera3D")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1885929428]
 environment = SubResource("Environment_jpyye")
 camera_attributes = SubResource("CameraAttributesPhysical_orua6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1980249772]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=268059085]
 transform = Transform3D(1, 0, 0, 0, -0.8564981, 0.5161504, 0, -0.5161504, -0.8564981, 0, 180, 160)

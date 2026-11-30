@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://bwke2frwq4uj8"]
+
+[ext_resource type="Script" uid="uid://t5s8w3npy55f" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bal5cmkec32ry" path="res://lhc_ring_path.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://d106l51oyu7sn" path="res://ring_segment.tscn" id="2_h2yge"]
+
+[sub_resource type="Environment" id="Environment_jpyye"]
+ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_orua6"]
+
+[sub_resource type="Curve3D" id="Curve3D_h2yge"]
+closed = true
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, -0.14, 0, 0, 0.14, 1, 0, 0, 0.017110212, 0, -0.1389505, -0.017110212, 0, 0.1389505, 0.9925035, 0, 0.1222158, 0.033963893, 0, -0.13581772, -0.033963893, 0, 0.13581772, 0.97012657, 0, 0.24259923, 0.050308358, 0, -0.13064866, -0.050308358, 0, 0.13064866, 0.93320465, 0, 0.3593454, 0.06589855, 0, -0.12352077, -0.06589855, 0, 0.12352077, 0.8822912, 0, 0.47070393, 0.05656854, 0, -0.05656854, -0.05656854, 0, 0.05656854, 0.70710677, 0, 0.70710677, 0.09899495, 0, -0.09899495, -0.09899495, 0, 0.09899495, 0.70710677, 0, 0.70710677, 0.110351585, 0, -0.08615409, -0.110351585, 0, 0.08615409, 0.61538637, 0, 0.7882256, 0.12005373, 0, -0.07202154, -0.12005373, 0, 0.07202154, 0.5144395, 0, 0.85752666, 0.12795593, 0, -0.056809165, -0.12795593, 0, 0.056809165, 0.40577975, 0, 0.9139709, 0.13393968, 0, -0.04074506, -0.13393968, 0, 0.04074506, 0.29103616, 0, 0.95671207, 0.08, 0, -4.8984254e-18, -0.08, 0, 4.8984254e-18, 6.123032e-17, 0, 1, 0.14, 0, -8.572245e-18, -0.14, 0, 8.572245e-18, 6.123032e-17, 0, 1, 0.1389505, 0, 0.017110212, -0.1389505, 0, -0.017110212, -0.1222158, 0, 0.9925035, 0.13581772, 0, 0.033963893, -0.13581772, 0, -0.033963893, -0.24259923, 0, 0.97012657, 0.13064866, 0, 0.050308358, -0.13064866, 0, -0.050308358, -0.3593454, 0, 0.93320465, 0.12352077, 0, 0.06589855, -0.12352077, 0, -0.06589855, -0.47070393, 0, 0.8822912, 0.05656854, 0, 0.05656854, -0.05656854, 0, -0.05656854, -0.70710677, 0, 0.70710677, 0.09899495, 0, 0.09899495, -0.09899495, 0, -0.09899495, -0.70710677, 0, 0.70710677, 0.08615409, 0, 0.110351585, -0.08615409, 0, -0.110351585, -0.78822565, 0, 0.6153864, 0.07202154, 0, 0.12005373, -0.07202154, 0, -0.12005373, -0.85752666, 0, 0.5144395, 0.056809165, 0, 0.12795593, -0.056809165, 0, -0.12795593, -0.9139709, 0, 0.40577975, 0.04074506, 0, 0.13393968, -0.04074506, 0, -0.13393968, -0.95671207, 0, 0.29103616, 9.796851e-18, 0, 0.08, -9.796851e-18, 0, -0.08, -1, 0, 1.2246064e-16, 1.714449e-17, 0, 0.14, -1.714449e-17, 0, -0.14, -1, 0, 1.2246064e-16, -0.017110212, 0, 0.1389505, 0.017110212, 0, -0.1389505, -0.9925035, 0, -0.1222158, -0.033963893, 0, 0.13581772, 0.033963893, 0, -0.13581772, -0.97012657, 0, -0.24259923, -0.050308358, 0, 0.13064866, 0.050308358, 0, -0.13064866, -0.93320465, 0, -0.3593454, -0.06589855, 0, 0.12352077, 0.06589855, 0, -0.12352077, -0.8822912, 0, -0.47070393, -0.05656854, 0, 0.05656854, 0.05656854, 0, -0.05656854, -0.70710677, 0, -0.70710677, -0.09899495, 0, 0.09899495, 0.09899495, 0, -0.09899495, -0.70710677, 0, -0.70710677, -0.110351585, 0, 0.08615409, 0.110351585, 0, -0.08615409, -0.61538637, 0, -0.7882256, -0.12005373, 0, 0.07202154, 0.12005373, 0, -0.07202154, -0.5144395, 0, -0.85752666, -0.12795593, 0, 0.056809165, 0.12795593, 0, -0.056809165, -0.40577975, 0, -0.9139709, -0.13393968, 0, 0.04074506, 0.13393968, 0, -0.04074506, -0.29103616, 0, -0.95671207, -0.08, 0, 1.4695276e-17, 0.08, 0, -1.4695276e-17, -1.8369095e-16, 0, -1, -0.14, 0, 2.5716734e-17, 0.14, 0, -2.5716734e-17, -1.8369095e-16, 0, -1, -0.1389505, 0, -0.017110212, 0.1389505, 0, 0.017110212, 0.1222158, 0, -0.9925035, -0.13581772, 0, -0.033963893, 0.13581772, 0, 0.033963893, 0.24259923, 0, -0.97012657, -0.13064866, 0, -0.050308358, 0.13064866, 0, 0.050308358, 0.3593454, 0, -0.93320465, -0.12352077, 0, -0.06589855, 0.12352077, 0, 0.06589855, 0.47070393, 0, -0.8822912, -0.05656854, 0, -0.05656854, 0.05656854, 0, 0.05656854, 0.70710677, 0, -0.70710677, -0.09899495, 0, -0.09899495, 0.09899495, 0, 0.09899495, 0.70710677, 0, -0.70710677, -0.08615409, 0, -0.110351585, 0.08615409, 0, 0.110351585, 0.7882256, 0, -0.61538637, -0.07202154, 0, -0.12005373, 0.07202154, 0, 0.12005373, 0.85752666, 0, -0.5144395, -0.056809165, 0, -0.12795593, 0.056809165, 0, 0.12795593, 0.9139709, 0, -0.40577975, -0.04074506, 0, -0.13393968, 0.04074506, 0, 0.13393968, 0.95671207, 0, -0.29103616, -1.9593702e-17, 0, -0.08, 1.9593702e-17, 0, 0.08, 1, 0, -2.4492127e-16),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(0, 0.9411765, 0.05882353, 1)
+emission_enabled = true
+emission = Color(0, 0.9411765, 0.05882353, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_jpyye"]
+material = SubResource("StandardMaterial3D_ig7tw")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(0.06760568, 0.6297131, 0.97239345, 1)
+metallic = 0.85
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jpyye"]
+material = SubResource("StandardMaterial3D_h2yge")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 7.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+albedo_color = Color(0.65843374, 0.9446611, 0.890165, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_orua6"]
+material = SubResource("StandardMaterial3D_272bh")
+top_radius = 0.42
+bottom_radius = 0.42
+height = 3.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o88mx"]
+top_radius = 0.95
+bottom_radius = 0.95
+height = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_color = Color(0.701847, 0.4426478, 0.11178177, 1)
+metallic = 0.45
+roughness = 0.55
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_34wtv"]
+material = SubResource("StandardMaterial3D_1bvp3")
+top_radius = 1.42
+bottom_radius = 1.42
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+albedo_color = Color(0.2, 0.23921569, 0.25490198, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jpyye"]
+material = SubResource("StandardMaterial3D_lquwl")
+size = Vector3(0.14, 0.72, 5.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
+albedo_color = Color(0.2484819, 0.2123917, 0.20235944, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_orua6"]
+material = SubResource("StandardMaterial3D_7mycd")
+size = Vector3(0.14, 1.55, 0.24)
+
+[node name="Main" type="Node3D" unique_id=1214881300 node_paths=PackedStringArray("ring_path", "visuals_parent", "atlas_detector_node", "particle_mesh", "camera")]
+script = ExtResource("1_ig7tw")
+ring_path = NodePath("LHCRingPath")
+visuals_parent = NodePath("Ringvisuals")
+segment_scene = ExtResource("2_h2yge")
+atlas_detector_node = NodePath("Atlasdetector")
+particle_mesh = NodePath("Particespawn ig")
+camera = NodePath("Camera3D")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1885929428]
+environment = SubResource("Environment_jpyye")
+camera_attributes = SubResource("CameraAttributesPhysical_orua6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1980249772]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=268059085]
+transform = Transform3D(1, 0, 0, 0, -0.8564981, 0.5161504, 0, -0.5161504, -0.8564981, 0, 180, 160)
+current = true
+fov = 80.0
+near = 0.5
+far = 10000.0
+
+[node name="LHCRingPath" type="Path3D" parent="." unique_id=376923610]
+transform = Transform3D(425.03702, 0, 0, 0, 1, 0, 0, 0, 425.03702, 0, 0, 0)
+curve = SubResource("Curve3D_h2yge")
+script = ExtResource("2_0xm2m")
+
+[node name="Ringvisuals" type="Node3D" parent="." unique_id=230807188]
+
+[node name="Particespawn ig" type="MeshInstance3D" parent="." unique_id=1653158694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.2, 0.2)
+mesh = SubResource("SphereMesh_jpyye")
+
+[node name="Atlasdetector" type="Node3D" parent="." unique_id=2026511035]
+
+[node name="Beampipe" type="MeshInstance3D" parent="Atlasdetector" unique_id=143324929]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Innertracker" type="MeshInstance3D" parent="Atlasdetector" unique_id=1161541263]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_orua6")
+
+[node name="ecaldrum" type="MeshInstance3D" parent="Atlasdetector" unique_id=68450454]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_o88mx")
+
+[node name="Hcaldrum" type="MeshInstance3D" parent="Atlasdetector" unique_id=248806339]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_34wtv")
+
+[node name="barreltoroids" type="Node3D" parent="Atlasdetector" unique_id=1652758829]
+
+[node name="toroid1" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=1659105869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid2" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=1108617521]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 1.45, 1.45, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid3" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=576485041]
+transform = Transform3D(-4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0, 1, 0, 2.05, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid4" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=117880514]
+transform = Transform3D(-0.7071067, -0.7071067, 0, 0.7071067, -0.7071067, 0, 0, 0, 1, -1.45, 1.45, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid5" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=1076442707]
+transform = Transform3D(-0.9999999, 8.742277e-08, 0, -8.742277e-08, -0.9999999, 0, 0, 0, 1, -2.05, 0, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid6" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=122593596]
+transform = Transform3D(-0.70710677, 0.70710665, 0, -0.70710665, -0.70710677, 0, 0, 0, 1, -1.45, -1.45, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid7" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=1624559053]
+transform = Transform3D(1.1924879e-08, 0.9999999, 0, -0.9999999, 1.1924879e-08, 0, 0, 0, 1, 0, -2.05, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid8" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=500734128]
+transform = Transform3D(0.7071066, 0.7071068, 0, -0.7071068, 0.7071066, 0, 0, 0, 1, 1.45, -1.45, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="endcaptoroidfro" type="Node3D" parent="Atlasdetector" unique_id=1291072351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.85)
+
+[node name="1" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=1380150541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="2" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=1823550739]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0.95, 0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="3" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=245834336]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.35, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="4" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=959792217]
+transform = Transform3D(-0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0, 0, 0, 1, -0.95, 0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="5" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=512329690]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -1.35, 0, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="6" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=1307766876]
+transform = Transform3D(-0.7071068, 0.7071067, 0, -0.7071067, -0.7071068, 0, 0, 0, 1, -0.95, -0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="7" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=662711551]
+transform = Transform3D(1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 0, 0, 1, 0, -1.35, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="8" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=1432664698]
+transform = Transform3D(0.70710665, 0.7071069, 0, -0.7071069, 0.70710665, 0, 0, 0, 1, 0.95, -0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="endcaptoroidbac" type="Node3D" parent="Atlasdetector" unique_id=1447100074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.85)
+
+[node name="1" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=82725684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="2" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=231452625]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0.95, 0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="3" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=1013277626]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.35, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="4" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=1535011591]
+transform = Transform3D(-0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0, 0, 0, 1, -0.95, 0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="5" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=334013016]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -1.35, 0, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="6" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=1881851017]
+transform = Transform3D(-0.7071068, 0.7071067, 0, -0.7071067, -0.7071068, 0, 0, 0, 1, -0.95, -0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="7" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=169368509]
+transform = Transform3D(1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 0, 0, 1, 0, -1.35, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="8" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=337082534]
+transform = Transform3D(0.70710665, 0.7071069, 0, -0.7071069, 0.70710665, 0, 0, 0, 1, 0.95, -0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=633841368]
+
+[node name="Ringsegment" parent="Node3D" unique_id=678130442 instance=ExtResource("2_h2yge")]

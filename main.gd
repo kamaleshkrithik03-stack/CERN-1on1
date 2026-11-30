@@ -2,7 +2,7 @@ extends Node3D
 
 const RING_LENGTH := 2665.9 # im so used to python GDscripts is def different
 const VISUAL_SCALE := 0.01
-const SEGMENT_SPACING := 400.0 #idk corrding to scaling 60 seems ok
+const SEGMENT_SPACING := 30 #idk corrding to scaling 60 seems ok
 const COLLISION_FRAC := 0.5
 @export var ring_path: Path3D
 @export var visuals_parent: Node3D
@@ -12,7 +12,7 @@ const COLLISION_FRAC := 0.5
 @export var camera: Camera3D
 @export var sim_time_scale := 0.05
 @export var cam_move_speed := 80.0
-@export var slow_mo_scale := 0.004
+@export var slow_mo_scale := 0.99
 var distance_m := 0.0
 var energy_gev := 450.0 #gigaelectronvolts if ur wondering
 var _collision_world_pos := Vector3.ZERO
@@ -21,7 +21,7 @@ var _proton_b: MeshInstance3D = null
 var _debris_parent : Node3D = null #i keep typing false as False as yk python
 var _beams_fired := false
 var _collided := false
-var _proton_progress := 0
+var _proton_progress := 0.0
 
 func _ready() -> void:
 	if not atlas_detector_node:
@@ -67,8 +67,9 @@ func fire_proton_collision() -> void:
 		return
 	_beams_fired = true
 	_proton_progress = 0.0
-	if _proton_a and _proton_b:
+	if _proton_a:
 		_proton_a.visible = true
+	if _proton_b:
 		_proton_b.visible = true
 	print("fired counter-rotating protons! (press R to reset)")
 func reset_collision_sim() -> void:
@@ -87,19 +88,22 @@ func _setup_collision_nodes() -> void:
 	_debris_parent = Node3D.new()
 	_debris_parent.name = "CollisionDebris"
 	add_child(_debris_parent)
-	var p_mesh := SphereMesh.new()
-	p_mesh.radius = 0.4
-	p_mesh.height = 0.8
+	var p_mesh := CylinderMesh.new()
+	p_mesh.top_radius = 0.12
+	p_mesh.bottom_radius = 0.12
+	p_mesh.height = 6 
 	var mat_a := StandardMaterial3D.new()
-	mat_a.albedo_color = Color(0.2, 0.85, 1.0)
+	mat_a.albedo_color = Color(0.2, 0.9, 1.0, 0.9)
 	mat_a.emission_enabled = true
-	mat_a.emission = Color(0.2, 0.85, 1)
-	mat_a.emission_energy_multiplier = 2
+	mat_a.emission = Color(0.2, 0.9, 1)
+	mat_a.emission_energy_multiplier = 4
+	mat_a.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	var mat_b := StandardMaterial3D.new()
-	mat_b.albedo_color = Color(1, 0.35, 0.75)
+	mat_b.albedo_color = Color(1, 0.35, 0.85)
 	mat_b.emission_enabled = true
 	mat_b.emission = Color(1, 0.35, 0.75)
-	mat_b.emission_energy_multiplier = 2
+	mat_b.emission_energy_multiplier = 4
+	mat_b.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	
 	_proton_a = MeshInstance3D.new()
 	_proton_a.mesh = p_mesh
@@ -113,7 +117,7 @@ func _setup_collision_nodes() -> void:
 	add_child(_proton_b)
 func _update_beams_and_debris(delta: float) -> void:
 	if _beams_fired and not _collided and ring_path and ring_path.curve:
-		_proton_progress = minf(_proton_progress + delta * 2.4, 1)
+		_proton_progress = minf(_proton_progress + delta * 100, 1)
 		var baked_len := ring_path.curve.get_baked_length()
 		var offset_frac := (1 - _proton_progress) * 0.04
 		var frac_a := fposmod(COLLISION_FRAC - offset_frac, 1)
@@ -245,7 +249,7 @@ func _populate_segments() -> void:
 	for i in range(count):
 		var seg := segment_scene.instantiate() as Node3D
 		visuals_parent.add_child(seg)
-		seg.scale = Vector3.ONE * 15
+		seg.scale = Vector3.ONE * 10
 		var frac := fposmod((float(i) * SEGMENT_SPACING) / RING_LENGTH, 1.0)
 		var curve_dist := frac * baked_len
 		var xform := ring_path.curve.sample_baked_with_rotation(curve_dist, true, true)
