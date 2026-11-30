@@ -3,34 +3,56 @@ extends Node3D
 const RING_LENGTH := 26659.0 # im so used to python GDscripts is def different
 const VISUAL_SCALE := 0.01
 const SEGMENT_SPACING := 400.0 #idk corrding to scaling 60 seems ok
-
+const COLLISION_FRAC := 0.5
 @export var ring_path: Path3D
 @export var visuals_parent: Node3D
 @export var segment_scene: PackedScene
+@export var atlas_detector_node : Node3D
 @export var particle_mesh: Node3D
 @export var camera: Camera3D
 @export var sim_time_scale := 0.05
 @export var cam_move_speed := 80.0
-
+@export var slow_mo_scale := 0.004
 var distance_m := 0.0
 var energy_gev := 450.0 #gigaelectronvolts if ur wondering
+var _collision_world_pos := Vector3.ZERO
+var _proton_a: MeshInstance3D = null
+var _proton_b: MeshInstance3D = null
+var _debris_parent := false #i keep typing false as False as yk python
+var _beams_fired := false
+var _collided := false
+var _proton_progress := 0
 
 func _ready() -> void:
+	if not atlas_detector_node:
+		atlas_detector_node = get_node_or_null("Atlasdetector") as Node3D
+		if not atlas_detector_node:
+			atlas_detector_node = get_node_or_null("Atlasdetector") as Node3D
+	if camera:
+		camera.current = true
 	_clear_visuals()
 	_populate_segments()
-
+	_place_atlas_at_collision()
+	_setup_collision_nodes()
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_C and camera:
-			print("Camera pos: ", camera.global_position)
+			print("camera pos:", camera.global_position)
 		elif event.keycode == KEY_F:
+			focus_atlas()
+		elif event.keycode == KEY_G:
 			focus_ring_center()
+		elif event.keycode == KEY_P:
+			fire_proton_collision()
+		elif event.keycode == KEY_R:
+			reset_collision_sim()
 
 func _physics_process(delta: float) -> void:
-	energy_gev = minf(energy_gev + 150.0 * sim_time_scale * delta, 6800.0)
+	var active_scale := slow_mo_scale if _collided else sim_time_scale
+	energy_gev = minf(energy_gev + 150.0 * active_scale * delta, 6800.0)
 	var beta := _calc_beta(energy_gev)
 	var speed_mps := 299792458.0 * beta
-	distance_m = fposmod(distance_m + speed_mps * sim_time_scale * delta, RING_LENGTH)
+	distance_m = fposmod(distance_m + speed_mps * active_scale * delta, RING_LENGTH)
 
 	if ring_path and ring_path.curve and particle_mesh:
 		var frac := distance_m / RING_LENGTH
@@ -38,7 +60,30 @@ func _physics_process(delta: float) -> void:
 		var xform := ring_path.curve.sample_baked_with_rotation(curve_dist, true, true)
 		particle_mesh.global_position = ring_path.to_global(xform.origin)
 
+	_update_beams_and_debris(delta)
 	_move_camera_runtime(delta)
+func fire_proton_collision() -> void:
+	if _beams_fired or _collided:
+		if _beams_fired or _collided:
+			return
+		_beams_fired = true
+		_proton_progress = 0
+		if _proton_a and _proton_b:
+			_proton_a.visible = true
+			_proton_b.visible = true
+		print("fired counter-rotating protons!(press r to reset)")
+func reset_collision_sim() -> void:
+	_beams_fired = false
+	_collided = false
+	_proton_progress = 0
+	if _proton_a:
+		_proton_a.visible = false
+	if _proton_b:
+		_proton_b.visible = false
+	if _debris_parent:
+		for child in _debris_parent.get_children():
+			child.queue_free()
+	print("reset collision simulation")
 
 func _move_camera_runtime(delta: float) -> void:
 	if not camera:
@@ -100,7 +145,7 @@ func _populate_segments() -> void:
 		if first_seg:
 			camera.look_at(first_seg.global_position, Vector3.UP)
 
-	print("Spawned %d segments evenly around ring (%d meshes per segment)" % [count, _count_meshes(segment_scene.instantiate())])
+	print("spawned %d segments evenly around ring (%d meshes per segment)" % [count, _count_meshes(segment_scene.instantiate())])
 
 func _count_meshes(node: Node) -> int:
 	var c := 0

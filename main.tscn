@@ -28,6 +28,32 @@ material = SubResource("StandardMaterial3D_ig7tw")
 radius = 0.25
 height = 0.5
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_jpyye"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 7.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_orua6"]
+top_radius = 0.42
+bottom_radius = 0.42
+height = 2.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o88mx"]
+top_radius = 0.95
+bottom_radius = 0.95
+height = 2.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_34wtv"]
+top_radius = 1.42
+bottom_radius = 1.42
+height = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_jpyye"]
+size = Vector3(0.14, 0.72, 5.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_orua6"]
+size = Vector3(0.14, 1.55, 0.24)
+
 [node name="Main" type="Node3D" unique_id=1214881300 node_paths=PackedStringArray("ring_path", "visuals_parent", "particle_mesh", "camera")]
 script = ExtResource("1_ig7tw")
 ring_path = NodePath("LHCRingPath")
@@ -35,6 +61,9 @@ visuals_parent = NodePath("Ringvisuals")
 segment_scene = ExtResource("2_h2yge")
 particle_mesh = NodePath("Particespawn ig")
 camera = NodePath("Camera3D")
+sim_time_scale = null
+cam_move_speed = null
+slow_mo_scale = null
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1885929428]
 environment = SubResource("Environment_jpyye")
@@ -58,4 +87,128 @@ script = ExtResource("2_0xm2m")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.2, 0.2)
 mesh = SubResource("SphereMesh_jpyye")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=66354039]
+[node name="Atlasdetector" type="Node3D" parent="." unique_id=2026511035]
+
+[node name="Beampipe" type="MeshInstance3D" parent="Atlasdetector" unique_id=143324929]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Innertracker" type="MeshInstance3D" parent="Atlasdetector" unique_id=1161541263]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_orua6")
+
+[node name="ecaldrum" type="MeshInstance3D" parent="Atlasdetector" unique_id=68450454]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_o88mx")
+
+[node name="Hcaldrum" type="MeshInstance3D" parent="Atlasdetector" unique_id=248806339]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_34wtv")
+
+[node name="barreltoroids" type="Node3D" parent="Atlasdetector" unique_id=1652758829]
+
+[node name="toroid1" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=1659105869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid2" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=1108617521]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 1.45, 1.45, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid3" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=576485041]
+transform = Transform3D(-4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0, 1, 0, 2.05, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid4" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=117880514]
+transform = Transform3D(-0.7071067, -0.7071067, 0, 0.7071067, -0.7071067, 0, 0, 0, 1, -1.45, 1.45, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid5" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=1076442707]
+transform = Transform3D(-0.9999999, 8.742277e-08, 0, -8.742277e-08, -0.9999999, 0, 0, 0, 1, -2.05, 0, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid6" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=122593596]
+transform = Transform3D(-0.70710677, 0.70710665, 0, -0.70710665, -0.70710677, 0, 0, 0, 1, -1.45, -1.45, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid7" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=1624559053]
+transform = Transform3D(1.1924879e-08, 0.9999999, 0, -0.9999999, 1.1924879e-08, 0, 0, 0, 1, 0, -2.05, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="toroid8" type="MeshInstance3D" parent="Atlasdetector/barreltoroids" unique_id=500734128]
+transform = Transform3D(0.7071066, 0.7071068, 0, -0.7071068, 0.7071066, 0, 0, 0, 1, 1.45, -1.45, 0)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="endcaptoroidfro" type="Node3D" parent="Atlasdetector" unique_id=1291072351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.85)
+
+[node name="1" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=1380150541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="2" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=1823550739]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0.95, 0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="3" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=245834336]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.35, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="4" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=959792217]
+transform = Transform3D(-0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0, 0, 0, 1, -0.95, 0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="5" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=512329690]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -1.35, 0, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="6" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=1307766876]
+transform = Transform3D(-0.7071068, 0.7071067, 0, -0.7071067, -0.7071068, 0, 0, 0, 1, -0.95, -0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="7" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=662711551]
+transform = Transform3D(1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 0, 0, 1, 0, -1.35, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="8" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=1432664698]
+transform = Transform3D(0.70710665, 0.7071069, 0, -0.7071069, 0.70710665, 0, 0, 0, 1, 0.95, -0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="endcaptoroidbac" type="Node3D" parent="Atlasdetector" unique_id=1447100074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.85)
+
+[node name="1" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=82725684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="2" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=231452625]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0.95, 0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="3" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=1013277626]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.35, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="4" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=1535011591]
+transform = Transform3D(-0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0, 0, 0, 1, -0.95, 0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="5" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=334013016]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -1.35, 0, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="6" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=1881851017]
+transform = Transform3D(-0.7071068, 0.7071067, 0, -0.7071067, -0.7071068, 0, 0, 0, 1, -0.95, -0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="7" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=169368509]
+transform = Transform3D(1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 0, 0, 1, 0, -1.35, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="8" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidbac" unique_id=337082534]
+transform = Transform3D(0.70710665, 0.7071069, 0, -0.7071069, 0.70710665, 0, 0, 0, 1, 0.95, -0.95, 0)
+mesh = SubResource("BoxMesh_orua6")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=633841368]
+
+[node name="Ringsegment" parent="Node3D" unique_id=678130442 instance=ExtResource("2_h2yge")]
