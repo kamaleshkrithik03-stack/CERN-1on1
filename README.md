@@ -9,5 +9,6 @@ open that link to play the game. \
 [P] to fire the protons and see em smash \
 [R] to rest
 
+Thats all for playing! idk what more is needed.
 ## bugs
 i well got quite a lot of problems ughhhhhhh so it seems my ring of accelerator looked warped cuz i thought FOV of 179 would look cool but that caused a lot of problems which made me annoyed and a lot more. 
